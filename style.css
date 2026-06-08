@@ -1,0 +1,247 @@
+/**
+ * Gerenciador de Finanças Pessoais - Estilos
+ * Define a aparência visual da aplicação
+ */
+
+/* =====================================================
+   SEÇÃO 1: VARIÁVEIS E RESET GLOBAL
+   ===================================================== */
+
+/**
+ * Variáveis CSS (Custom Properties) para cores e temas
+ * Facilita manutenção e alteração do tema da aplicação
+ */
+:root {
+    /* Cores de fundo e superfícies */
+    --bg-color: #121212;          /* Cor de fundo principal (escura) */
+    --card-color: #1e1e1e;        /* Cor de fundo dos cards/seções */
+    
+    /* Cores de destaque e ação */
+    --primary-color: #4f46e5;     /* Cor primária (botões, destaques) */
+    --secondary-color: #22c55e;   /* Cor secundária */
+    
+    /* Cores de texto */
+    --text-color: #ffffff;        /* Texto principal (branco) */
+    --text-secondary: #b3b3b3;    /* Texto secundário (cinza claro) */
+    
+    /* Cores de elementos estruturais */
+    --border-color: #2d2d2d;      /* Cor das bordas */
+    --danger-color: #ef4444;      /* Cor de aviso/perigo (vermelho) */
+}
+
+/**
+ * Reset de estilos padrão do navegador
+ * Remove margens, padding e normaliza box-sizing
+ */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+/* =====================================================
+   SEÇÃO 2: ESTILOS DO CORPO E FONTES
+   ===================================================== */
+
+/** Estilos do corpo da página */
+body {
+    background-color: var(--bg-color);
+    color: var(--text-color);
+    font-family: Arial, Helvetica, sans-serif;
+}
+
+/* =====================================================
+   SEÇÃO 3: ESTILOS DO CABEÇALHO
+   ===================================================== */
+
+/** Container do cabeçalho da página */
+.header {
+    background-color: var(--card-color);
+    padding: 20px;
+    text-align: center;
+    border-bottom: 1px solid var(--border-color);
+    box-shadow: 0 2px 10px rgba(0, 0, 0, 0.3);
+    margin-bottom: 30px;
+}
+
+/** Título principal no cabeçalho */
+.header h1 {
+    font-size: 2rem;
+}
+
+/* =====================================================
+   SEÇÃO 4: ESTILOS DO LAYOUT PRINCIPAL
+   ===================================================== */
+
+/** Container principal da aplicação */
+.container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 30px 20px;
+}
+
+/**
+ * Estilos para as seções de formulário e lista
+ * Aplica o mesmo estilo visual a ambos os containers
+ */
+#form-container,
+#lista {
+    background-color: var(--card-color);
+    padding: 25px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+}
+
+/** Espaçamento específico do container de formulário */
+#form-container {
+    margin-bottom: 25px;
+}
+
+/** Estilos dos títulos h2 nas seções */
+#form-container h2,
+#lista h2 {
+    margin-bottom: 20px;
+}
+
+/* =====================================================
+   SEÇÃO 5: ESTILOS DO FORMULÁRIO
+   ===================================================== */
+
+/** Container do formulário com layout flexbox */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+/** Grupos de campos do formulário */
+form div {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+/** Rótulos dos campos de entrada */
+label {
+    font-size: 14px;
+    color: var(--text-secondary);
+}
+
+/**
+ * Estilos para campos de entrada e seleção
+ * Mantém consistência visual entre elementos de formulário
+ */
+input,
+select {
+    width: 100%;
+    padding: 12px;
+    border: 1px solid var(--border-color);
+    border-radius: 8px;
+    background-color: #2a2a2a;
+    color: var(--text-color);
+    font-size: 15px;
+    outline: none;
+}
+
+/** Estilos de foco para melhor acessibilidade */
+input:focus,
+select:focus {
+    border-color: var(--primary-color);
+}
+
+/* =====================================================
+   SEÇÃO 6: ESTILOS DE BOTÕES E LISTA
+   ===================================================== */
+
+/**
+ * Estilos do botão de envio
+ * Inclui transição suave para efeitos visuais
+ */
+button {
+    width: 100%;
+    padding: 14px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 16px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: all 0.2s ease;
+}
+
+/**
+ * Efeito visual ao passar o mouse sobre os botões
+ * Reduz opacidade e move o botão para cima
+ */
+button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/** Lista de transações */
+ul {
+    list-style: none;
+    margin-top: 15px;
+}
+
+/**
+ * Itens da lista de transações
+ * Layout flexbox para alinhar texto e botão
+ */
+li {
+    background-color: #2a2a2a;
+    padding: 14px;
+    border-radius: 8px;
+    margin-bottom: 10px;
+    border: 1px solid var(--border-color);
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+}
+
+/**
+ * Botão de exclusão dentro dos itens da lista
+ * Herda a transição do botão pai
+ */
+li button {
+    width: auto;
+    padding: 8px 12px;
+    background-color: var(--danger-color);
+}
+
+/**
+ * Efeito visual do botão Excluir ao passar o mouse
+ * Aplica o mesmo efeito que o botão principal
+ */
+li button:hover {
+    opacity: 0.9;
+    transform: translateY(-2px);
+}
+
+/* =====================================================
+   SEÇÃO 7: ESTILOS DE TEXTO E RODAPÉ
+   ===================================================== */
+
+/** Texto de instruções e ajuda */
+.instructions {
+    color: var(--text-secondary);
+    margin-top: 8px;
+    font-size: 0.95rem;
+}
+
+/** Mensagens de erro do formulário */
+.erro {
+    color: var(--danger-color);
+    font-size: 13px;
+    margin-top: 4px;
+}
+
+/** Estilos do rodapé da página */
+.footer {
+    text-align: center;
+    margin: 20px auto;
+    color: var(--text-secondary);
+    font-size: 0.95rem;
+}
