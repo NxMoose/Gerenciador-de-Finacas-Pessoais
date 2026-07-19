@@ -1,148 +1,118 @@
 <!DOCTYPE html>
 <html lang="pt-BR">
-
-<!-- =====================================================
-     SEÇÃO 1: METADADOS E CONFIGURAÇÃO
-     ===================================================== -->
 <head>
-    <!-- Codificação de caracteres UTF-8 -->
     <meta charset="UTF-8">
-    
-    <!-- Configuração de viewport para responsividade em dispositivos móveis -->
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    
-    <!-- Descrição da página para mecanismos de busca -->
-    <meta name="description" content="Aplicativo de controle financeiro em português para registrar receitas e despesas com validação e lista de transações.">
-    
-    <!-- Título da página -->
     <title>Controle Financeiro</title>
-
-    <!-- Link para arquivo de estilos CSS -->
     <link rel="stylesheet" href="style.css">
 </head>
-
-<!-- =====================================================
-     SEÇÃO 2: CORPO DA PÁGINA
-     ===================================================== -->
 <body>
 
-    <!-- =====================================================
-         SEÇÃO 3: CABEÇALHO
-         ===================================================== -->
     <header class="header">
-        <!-- Título principal da aplicação -->
         <h1>Controle Financeiro</h1>
-        
-        <!-- Descrição e instruções gerais -->
-        <p class="instructions">
-            Use este formulário para registrar receitas e despesas e acompanhar suas transações no mesmo lugar.
-        </p>
     </header>
 
-    <!-- =====================================================
-         SEÇÃO 4: CONTEÚDO PRINCIPAL
-         ===================================================== -->
     <main class="container">
 
-        <!-- Seção do formulário para adicionar novas transações -->
+        <section id="resumo-container" aria-label="Resumo financeiro">
+            <div class="card-resumo">
+                <h3>💰 Receitas</h3>
+                <p id="total-receitas">R$ 0,00</p>
+            </div>
+            <div class="card-resumo">
+                <h3>💸 Despesas</h3>
+                <p id="total-despesas">R$ 0,00</p>
+            </div>
+            <div class="card-resumo">
+                <h3>🏦 Saldo Atual</h3>
+                <p id="saldo-atual">R$ 0,00</p>
+            </div>
+        </section>
+
         <section id="form-container">
-            <!-- Título da seção de formulário -->
             <h2>Nova Transação</h2>
-
-            <!-- Instruções para preenchimento do formulário -->
-            <p class="instructions">
-                Preencha os campos abaixo e clique em "Adicionar Transação".
-            </p>
-
-            <!-- Formulário para adicionar transações -->
             <form id="form-transacao">
-
-                <!-- Campo de entrada: Descrição da transação -->
                 <div>
                     <label for="descricao">Descrição</label>
-                    <input
-                        type="text"
-                        id="descricao"
-                        placeholder="Digite a descrição"
-                    >
-                    <!-- Elemento para exibir mensagens de erro -->
-                    <small class="erro" id="erro-descricao"></small>
+                    <input type="text" id="descricao" placeholder="Digite a descrição" required>
+                    <small class="erro" id="erro-descricao" aria-live="assertive"></small>
                 </div>
 
-                <!-- Campo de entrada: Valor da transação -->
                 <div>
                     <label for="valor">Valor</label>
-                    <input
-                        type="number"
-                        id="valor"
-                        placeholder="Digite o valor"
-                    >
-                    <!-- Elemento para exibir mensagens de erro -->
-                    <small class="erro" id="erro-valor"></small>
+                    <input type="number" id="valor" placeholder="Digite o valor" step="0.01" required>
+                    <small class="erro" id="erro-valor" aria-live="assertive"></small>
                 </div>
 
-                <!-- Campo de entrada: Data da transação -->
                 <div>
                     <label for="data">Data</label>
-                    <input
-                        type="date"
-                        id="data"
-                    >
-                    <!-- Elemento para exibir mensagens de erro -->
-                    <small class="erro" id="erro-data"></small>
+                    <input type="date" id="data" required>
+                    <small class="erro" id="erro-data" aria-live="assertive"></small>
                 </div>
 
-                <!-- Campo de seleção: Tipo de transação (receita ou despesa) -->
                 <div>
                     <label for="tipo">Tipo</label>
-                    <select id="tipo">
+                    <select id="tipo" required>
                         <option value="">Selecione</option>
-                        <option value="receita">Receita</option>
-                        <option value="despesa">Despesa</option>
+                        <option value="receita">🟢 Receita</option>
+                        <option value="despesa">🔴 Despesa</option>
                     </select>
-                    <!-- Elemento para exibir mensagens de erro -->
-                    <small class="erro" id="erro-tipo"></small>
+                    <small class="erro" id="erro-tipo" aria-live="assertive"></small>
                 </div>
 
-                <!-- Botão de envio do formulário -->
-                <button type="submit">
-                    Adicionar Transação
-                </button>
+                <div>
+                    <label for="categoria">Categoria</label>
+                    <select id="categoria" required>
+                        <option value="">Selecione uma categoria</option>
+                        <option value="alimentacao">🍔 Alimentação</option>
+                        <option value="transporte">🚗 Transporte</option>
+                        <option value="moradia">🏠 Moradia</option>
+                        <option value="saude">🏥 Saúde</option>
+                        <option value="lazer">🎮 Lazer</option>
+                        <option value="outros">📦 Outros</option>
+                    </select>
+                    <small class="erro" id="erro-categoria" aria-live="assertive"></small>
+                </div>
 
+                <div class="form-acoes">
+                    <button type="submit" class="btn-principal">Adicionar Transação</button>
+                    <button type="reset" id="btn-limpar" class="btn-secundario">Limpar Campos</button>
+                </div>
             </form>
         </section>
 
-        <!-- Seção para exibir a lista de transações -->
         <section id="lista">
-            <!-- Título da seção de lista -->
             <h2>Lista de Transações</h2>
+            
+            <div class="filtros-container">
+                <div class="botoes-filtro" role="group" aria-label="Filtrar por tipo de transação">
+                    <button type="button" class="btn-filtro ativo" data-filtro="todas" aria-label="Mostrar todas as transações">🔄 Todas</button>
+                    <button type="button" class="btn-filtro" data-filtro="receita" aria-label="Mostrar apenas receitas">🟢 Receitas</button>
+                    <button type="button" class="btn-filtro" data-filtro="despesa" aria-label="Mostrar apenas despesas">🔴 Despesas</button>
+                </div>
+                
+                <div class="select-filtro">
+                    <select id="filtro-categoria" aria-label="Filtrar por categoria">
+                        <option value="todas">📁 Todas as categorias</option>
+                        <option value="alimentacao">🍔 Alimentação</option>
+                        <option value="transporte">🚗 Transporte</option>
+                        <option value="moradia">🏠 Moradia</option>
+                        <option value="saude">🏥 Saúde</option>
+                        <option value="lazer">🎮 Lazer</option>
+                        <option value="outros">📦 Outros</option>
+                    </select>
+                </div>
+            </div>
 
-            <!-- Instruções para visualização da lista -->
-            <p class="instructions">
-                Veja aqui as transações adicionadas recentemente.
-            </p>
-
-            <!-- Lista de transações (preenchida dinamicamente pelo JavaScript) -->
-            <ul></ul>
+            <ul id="lista-transacoes" aria-live="polite"></ul>
         </section>
 
     </main>
 
-    <!-- =====================================================
-         SEÇÃO 5: RODAPÉ
-         ===================================================== -->
     <footer class="footer">
-        <!-- Texto informativo do rodapé -->
-        <p>
-            Este projeto está organizado com descrições em português e validação de formulário.
-        </p>
+        <p>Projeto de controle financeiro em JavaScript puro</p>
     </footer>
 
-    <!-- =====================================================
-         SEÇÃO 6: SCRIPTS
-         ===================================================== -->
-    <!-- Link para arquivo JavaScript da aplicação -->
     <script src="app.js" defer></script>
-
 </body>
 </html>

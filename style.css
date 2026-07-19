@@ -1,38 +1,18 @@
-/**
- * Gerenciador de Finanças Pessoais - Estilos
- * Define a aparência visual da aplicação
- */
-
 /* =====================================================
-   SEÇÃO 1: VARIÁVEIS E RESET GLOBAL
+   SEÇÃO 1: DECLARAÇÃO DE VARIÁVEIS E RESET GLOBAL
    ===================================================== */
-
-/**
- * Variáveis CSS (Custom Properties) para cores e temas
- * Facilita manutenção e alteração do tema da aplicação
- */
 :root {
-    /* Cores de fundo e superfícies */
-    --bg-color: #121212;          /* Cor de fundo principal (escura) */
-    --card-color: #1e1e1e;        /* Cor de fundo dos cards/seções */
-    
-    /* Cores de destaque e ação */
-    --primary-color: #4f46e5;     /* Cor primária (botões, destaques) */
-    --secondary-color: #22c55e;   /* Cor secundária */
-    
-    /* Cores de texto */
-    --text-color: #ffffff;        /* Texto principal (branco) */
-    --text-secondary: #b3b3b3;    /* Texto secundário (cinza claro) */
-    
-    /* Cores de elementos estruturais */
-    --border-color: #2d2d2d;      /* Cor das bordas */
-    --danger-color: #ef4444;      /* Cor de aviso/perigo (vermelho) */
+    --bg-color: #121212;          
+    --card-color: #1e1e1e;        
+    --primary-color: #4f46e5;     
+    --secondary-color: #22c55e;   
+    --text-color: #ffffff;        
+    --text-secondary: #b3b3b3;    
+    --border-color: #2d2d2d;      
+    --danger-color: #ef4444;
+    --input-bg: #2a2a2a;      
 }
 
-/**
- * Reset de estilos padrão do navegador
- * Remove margens, padding e normaliza box-sizing
- */
 * {
     margin: 0;
     padding: 0;
@@ -40,21 +20,15 @@
 }
 
 /* =====================================================
-   SEÇÃO 2: ESTILOS DO CORPO E FONTES
+   SEÇÃO 2: ESTILIZAÇÃO BASE E TIPOGRAFIA
    ===================================================== */
-
-/** Estilos do corpo da página */
 body {
     background-color: var(--bg-color);
     color: var(--text-color);
     font-family: Arial, Helvetica, sans-serif;
 }
 
-/* =====================================================
-   SEÇÃO 3: ESTILOS DO CABEÇALHO
-   ===================================================== */
-
-/** Container do cabeçalho da página */
+/* Header principal */
 .header {
     background-color: var(--card-color);
     padding: 20px;
@@ -64,26 +38,20 @@ body {
     margin-bottom: 30px;
 }
 
-/** Título principal no cabeçalho */
 .header h1 {
     font-size: 2rem;
 }
 
-/* =====================================================
-   SEÇÃO 4: ESTILOS DO LAYOUT PRINCIPAL
-   ===================================================== */
-
-/** Container principal da aplicação */
+/* Container de confinamento do layout */
 .container {
     max-width: 800px;
     margin: 0 auto;
     padding: 30px 20px;
 }
 
-/**
- * Estilos para as seções de formulário e lista
- * Aplica o mesmo estilo visual a ambos os containers
- */
+/* =====================================================
+   SEÇÃO 3: BLOCOS EM CARD (FORMULÁRIO E RESUMO)
+   ===================================================== */
 #form-container,
 #lista {
     background-color: var(--card-color);
@@ -92,105 +60,192 @@ body {
     border: 1px solid var(--border-color);
 }
 
-/** Espaçamento específico do container de formulário */
 #form-container {
     margin-bottom: 25px;
 }
 
-/** Estilos dos títulos h2 nas seções */
 #form-container h2,
 #lista h2 {
     margin-bottom: 20px;
 }
 
-/* =====================================================
-   SEÇÃO 5: ESTILOS DO FORMULÁRIO
-   ===================================================== */
+/* Grid Flexível dos Cards de Exibição Financeira */
+#resumo-container {
+    display: flex;
+    justify-content: space-between;
+    gap: 15px;
+    margin-bottom: 25px;
+}
 
-/** Container do formulário com layout flexbox */
+.card-resumo {
+    background-color: var(--card-color);
+    flex: 1;
+    padding: 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border-color);
+    text-align: center;
+}
+
+.card-resumo h3 {
+    font-size: 14px;
+    color: var(--text-secondary);
+    margin-bottom: 8px;
+}
+
+.card-resumo p {
+    font-size: 1.5rem;
+    font-weight: bold;
+}
+
+/* Classes utilitárias injetadas exclusivamente via JavaScript */
+.saldo-positivo {
+    color: var(--secondary-color);
+}
+
+.saldo-negativo {
+    color: var(--danger-color);
+}
+
+/* =====================================================
+   SEÇÃO 4: ELEMENTOS INTERATIVOS DO FORMULÁRIO
+   ===================================================== */
 form {
     display: flex;
     flex-direction: column;
     gap: 18px;
 }
 
-/** Grupos de campos do formulário */
 form div {
     display: flex;
     flex-direction: column;
     gap: 6px;
 }
 
-/** Rótulos dos campos de entrada */
 label {
     font-size: 14px;
     color: var(--text-secondary);
 }
 
-/**
- * Estilos para campos de entrada e seleção
- * Mantém consistência visual entre elementos de formulário
- */
 input,
 select {
     width: 100%;
     padding: 12px;
     border: 1px solid var(--border-color);
     border-radius: 8px;
-    background-color: #2a2a2a;
+    background-color: var(--input-bg);
     color: var(--text-color);
     font-size: 15px;
     outline: none;
 }
 
-/** Estilos de foco para melhor acessibilidade */
 input:focus,
 select:focus {
     border-color: var(--primary-color);
 }
 
 /* =====================================================
-   SEÇÃO 6: ESTILOS DE BOTÕES E LISTA
+   SEÇÃO 5: COMPONENTES INDIVIDUAIS DE BOTÕES (BOTÕES ISOLADOS)
    ===================================================== */
-
-/**
- * Estilos do botão de envio
- * Inclui transição suave para efeitos visuais
- */
 button {
-    width: 100%;
-    padding: 14px;
+    font-family: inherit;
     border: none;
-    border-radius: 8px;
-    background-color: var(--primary-color);
-    color: white;
-    font-size: 16px;
-    font-weight: bold;
     cursor: pointer;
+    border-radius: 8px;
+    font-weight: bold;
     transition: all 0.2s ease;
 }
 
-/**
- * Efeito visual ao passar o mouse sobre os botões
- * Reduz opacidade e move o botão para cima
- */
-button:hover {
+.form-acoes {
+    display: flex;
+    gap: 12px;
+}
+
+/* Botão Primário (Inserção) */
+.btn-principal {
+    width: 100%;
+    padding: 14px;
+    background-color: var(--primary-color);
+    color: white;
+    font-size: 16px;
+}
+
+.btn-principal:hover {
     opacity: 0.9;
     transform: translateY(-2px);
 }
 
-/** Lista de transações */
+/* Botão Secundário (Limpeza de Formulário) */
+.btn-secundario {
+    padding: 14px;
+    background-color: var(--input-bg);
+    border: 1px solid var(--border-color);
+    color: var(--text-color);
+    font-size: 16px;
+}
+
+.btn-secundario:hover {
+    background-color: #3a3a3a;
+    color: var(--danger-color);
+}
+
+/* Botão Excluir Interno do Item da Lista */
+.btn-excluir {
+    padding: 8px 12px;
+    background-color: var(--danger-color);
+    color: white;
+    font-size: 14px;
+}
+
+.btn-excluir:hover {
+    opacity: 0.9;
+}
+
+/* =====================================================
+   SEÇÃO 6: ELEMENTOS DE FILTRO E RENDERIZAÇÃO DA LISTA
+   ===================================================== */
+.filtros-container {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin: 20px 0;
+}
+
+.botoes-filtro {
+    display: flex;
+    gap: 8px;
+}
+
+.btn-filtro {
+    padding: 8px 16px;
+    font-size: 14px;
+    background-color: var(--input-bg);
+    color: var(--text-color);
+    border: 1px solid var(--border-color);
+}
+
+.btn-filtro:hover {
+    opacity: 0.85;
+}
+
+.btn-filtro.ativo {
+    background-color: var(--primary-color);
+    color: white;
+    border-color: var(--primary-color);
+}
+
+.select-filtro {
+    min-width: 200px;
+}
+
+/* Estrutura interna de itens filhos gerados dinamicamente */
 ul {
     list-style: none;
     margin-top: 15px;
 }
 
-/**
- * Itens da lista de transações
- * Layout flexbox para alinhar texto e botão
- */
 li {
-    background-color: #2a2a2a;
+    background-color: var(--input-bg);
     padding: 14px;
     border-radius: 8px;
     margin-bottom: 10px;
@@ -199,49 +254,115 @@ li {
     justify-content: space-between;
     align-items: center;
     gap: 12px;
+    flex-wrap: wrap;
 }
 
-/**
- * Botão de exclusão dentro dos itens da lista
- * Herda a transição do botão pai
- */
-li button {
-    width: auto;
-    padding: 8px 12px;
-    background-color: var(--danger-color);
+li.receita {
+    border-left: 6px solid var(--secondary-color);
 }
 
-/**
- * Efeito visual do botão Excluir ao passar o mouse
- * Aplica o mesmo efeito que o botão principal
- */
-li button:hover {
-    opacity: 0.9;
-    transform: translateY(-2px);
+li.despesa {
+    border-left: 6px solid var(--danger-color);
 }
 
-/* =====================================================
-   SEÇÃO 7: ESTILOS DE TEXTO E RODAPÉ
-   ===================================================== */
+/* Estilização inline da listagem estruturada */
+.transacao-info {
+    display: flex;
+    align-items: center;
+    flex-wrap: wrap;
+    gap: 8px;
+    line-height: 1.4;
+}
 
-/** Texto de instruções e ajuda */
-.instructions {
+.categoria-item {
     color: var(--text-secondary);
-    margin-top: 8px;
-    font-size: 0.95rem;
+    font-weight: 500;
+    margin-right: 12px;
 }
 
-/** Mensagens de erro do formulário */
+.descricao-item {
+    margin-right: 12px;
+}
+
+.valor-item {
+    font-weight: bold;
+    margin-right: 8px;
+}
+
+.valor-item.receita {
+    color: var(--secondary-color);
+}
+
+.valor-item.despesa {
+    color: var(--danger-color);
+}
+
+.data-item {
+    color: var(--text-secondary);
+    font-size: 14px;
+}
+
+.mensagem-vazia {
+    text-align: center;
+    color: var(--text-secondary);
+}
+
 .erro {
     color: var(--danger-color);
     font-size: 13px;
     margin-top: 4px;
 }
 
-/** Estilos do rodapé da página */
 .footer {
     text-align: center;
     margin: 20px auto;
     color: var(--text-secondary);
     font-size: 0.95rem;
+}
+
+/* =====================================================
+   SEÇÃO 7: REGRAS DE MEDIA QUERIES (RESPONSIVIDADE MÓVEL)
+   ===================================================== */
+@media (max-width: 600px) {
+    #resumo-container {
+        flex-direction: column;
+        gap: 10px;
+    }
+
+    .filtros-container {
+        flex-direction: column;
+        align-items: stretch;
+        gap: 12px;
+    }
+
+    .botoes-filtro {
+        justify-content: space-between;
+    }
+
+    .btn-filtro {
+        flex: 1;
+        text-align: center;
+        padding: 8px 4px;
+        font-size: 13px;
+    }
+
+    .select-filtro {
+        width: 100%;
+    }
+
+    .form-acoes {
+        flex-direction: column;
+        gap: 10px;
+    }
+    
+    li {
+        flex-direction: column;
+        align-items: flex-start;
+        gap: 10px;
+    }
+
+    li .btn-excluir {
+        width: 100%;
+        text-align: center;
+    }
 }
